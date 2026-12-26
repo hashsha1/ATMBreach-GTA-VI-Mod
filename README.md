@@ -11,7 +11,7 @@ A standalone **GTA VI (VODKA / ViceHook)** `.asi` mod that lets you breach stree
 ## Features
 
 - **C4 ATM Breaching:** Plant and detonate a Sticky Bomb (`C4`) on ATMs around Leonida to blow them open.
-- **8 Supported ATM Models Out of the Box:**
+- **9 Supported ATM Models Out of the Box:**
   - `prop_am_atm_bankofliberty_01a` (`0x12A9C71EF5A236F6`)
   - `prop_am_atm_conv_01a` (`0xB04DC47D9F146A23`)
   - `prop_am_atm_generic_01a` (`0xBE6C72B30FB3C7AD`)
@@ -20,9 +20,10 @@ A standalone **GTA VI (VODKA / ViceHook)** `.asi` mod that lets you breach stree
   - `0xCFCD2FA09114D45B`
   - `0xEFB39D51127C980C`
   - `0xFE7B62C0C593BF6A` (BlueCourse)
+  - `0x8F05406F0830A899` (Fleeca)
   - Easily extensible with additional prop names or 64-bit hashes via `ATMBreach.ini`.
-- **Scattered Pickable Cash Loot (Max $10,000):**
-  - Spawns `5–11` native pickable cash bundles (`0xCD618C56171950A2`, $900 each → $4,500–$9,900, capped at $10,000 by default) cleanly on the ground directly in front of the ATM face (never inside walls).
+- **Compact Pickable Cash Stacks (Max $10,000 in 2–3 Pickups):**
+  - Spawns `2–3` compact native cash stacks (`3–5` stacked bundles of `0x96CBFC2474941578`, $1,800 each → $5,400–$9,000, capped at $10,000 by default) cleanly on the ground in front of the ATM face (never inside walls), so GTA VI grabs each stack in a single **`F`** press (2–3 pickups total).
 - **2-Star Wanted Level — No Suspect Clues:**
   - Triggers a 2-star police response to the blast area **without** recording your clothing, appearance, vehicle, or suspect count (`ClearSuspectClues=1`).
   - Once police arrive in person and spot you directly, normal GTA VI wanted recognition resumes naturally.
@@ -63,7 +64,7 @@ Run **`Uninstall.bat`** or delete `ATMBreach.asi` and `ATMBreach.ini` from your 
 
 | Section | Key | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `[ATMBreach]` | `AtmModels` | *(8 models)* | Comma-separated ATM prop names or 64-bit hex hashes |
+| `[ATMBreach]` | `AtmModels` | *(9 models)* | Comma-separated ATM prop names or 64-bit hex hashes |
 | `[ATMBreach]` | `ExtraAtmHashes` | *(empty)* | Extra ATM model names or 64-bit hex hashes to support |
 | `[ATMBreach]` | `RequireStickyBomb` | `1` | `1` = Sticky Bomb (C4) only, `0` = any explosion |
 | `[ATMBreach]` | `TriggerRadius` | `3.2` | C4/explosion detection radius in meters |
@@ -73,10 +74,12 @@ Run **`Uninstall.bat`** or delete `ATMBreach.asi` and `ATMBreach.ini` from your 
 | `[ATMBreach]` | `ClearSuspectClues` | `1` | `1` = 2-star search with no clothing/appearance/vehicle/suspect-count clues |
 | `[ATMBreach]` | `ShowNotification` | `1` | `1` = show short breach notification, `0` = off |
 | `[ATMBreach]` | `EnableLogging` | `0` | `0` = off (default), `1` = write debug logs to `ViceHook.log` |
-| `[Loot]` | `BillModel` | `0xCD618C56171950A2` | Native pickable cash bundle prop hash |
-| `[Loot]` | `BillValue` | `900` | Dollar value per spawned bundle |
-| `[Loot]` | `MinBundles` | `5` | Minimum number of bundles dropped |
-| `[Loot]` | `MaxBundles` | `11` | Maximum number of bundles dropped |
+| `[Loot]` | `BillModel` | `0x96CBFC2474941578` | Native pickable cash bundle prop hash (`$1,800` per layer) |
+| `[Loot]` | `BillValue` | `1800` | Dollar value per spawned bundle layer |
+| `[Loot]` | `MinStacks` | `2` | Minimum number of compact cash stacks dropped (2–3 `F` pickups) |
+| `[Loot]` | `MaxStacks` | `3` | Maximum number of compact cash stacks dropped (2–3 `F` pickups) |
+| `[Loot]` | `MinBundles` | `3` | Minimum total bill layers distributed across the stacks |
+| `[Loot]` | `MaxBundles` | `5` | Maximum total bill layers distributed across the stacks |
 | `[Loot]` | `MaxLootDollars` | `10000` | Hard cap for total loot per ATM breach |
 
 ---
